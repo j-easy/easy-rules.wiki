@@ -16,9 +16,10 @@ public interface RuleListener {
      * Triggered after the evaluation of a rule.
      *
      * @param rule that has been evaluated
+     * @param facts known after evaluating the rule
      * @param evaluationResult true if the rule evaluated to true, false otherwise
      */
-    void afterEvaluate(Rule rule, boolean evaluationResult);
+    void afterEvaluate(Rule rule, Facts facts, boolean evaluationResult);
 
     /**
      * Triggered before the execution of a rule.
