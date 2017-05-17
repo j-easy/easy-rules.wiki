@@ -79,11 +79,11 @@ public class Launcher {
 
 To run this tutorial, you can follow these instructions:
 
-{% highlight bash %}
+```
 $ git clone https://github.com/EasyRules/easyrules-tutorials.git
 $ cd easyrules-tutorials
 $ mvn install exec:java -P runHelloWorldTutorial
-{% endhighlight %}
+```
 
 You should get the following output:
 
