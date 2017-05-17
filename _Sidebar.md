@@ -1,3 +1,7 @@
+* Introduction
+  * [[Home|Home]]
+  * [[Overview|overview]]
+
 * User guide
   * [[Defining rules|defining-rules]]
   * [[Defining facts|defining-facts]]
