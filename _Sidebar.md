@@ -1,6 +1,6 @@
 * Introduction
   * [[Home|Home]]
-  * [[Overview|overview]]
+  * [[Getting started|getting-started]]
 
 * User guide
   * [[Defining rules|defining-rules]]
