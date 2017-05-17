@@ -12,7 +12,7 @@ facts.add("rain", true);
 
 Facts can be injected in rules condition and action methods using the `@Fact` annotation. In the following rule, the `rain` fact is injected in the `rain` parameter of the `itRains` method:
 
-```
+```java
 @Rule
 class WeatherRule {
     @Condition
