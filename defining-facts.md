@@ -15,6 +15,7 @@ Facts can be injected in rules condition and action methods using the `@Fact` an
 ```java
 @Rule
 class WeatherRule {
+
     @Condition
     public boolean itRains(@Fact("rain") boolean rain) {
         return rain;
@@ -25,6 +26,7 @@ class WeatherRule {
         System.out.println("It rains, take an umbrella!");
         // can add/remove/modify facts
     }
+
 }
 ```
 
