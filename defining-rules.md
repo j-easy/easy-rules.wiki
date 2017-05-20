@@ -131,3 +131,15 @@ Each rule in Easy Rules has a priority. This represents the default order in whi
 * If you decided to extend the `BasicRule` class, you can specify rule priority at construction time or by overriding the `getPriority()` method
 
 * If your rule is a annotated POJO, you should annotate the method that provides priority with `@Priority` annotation. This method must be public, have no arguments and return an Integer type.
+
+## Using the Rules API
+
+A set of rules in Easy Rules is represented by the `Rules` API. IT can be used as follows:
+
+```java
+Rules rules = new Rules();
+rules.register(myRule1);
+rules.register(myRule2);
+```
+
+`Rules` represents a namespace for registered rules. Hence, each registered rule must have a unique name within this namespace.
