@@ -4,7 +4,7 @@ Welcome to easy rules wiki! This wiki contains documentation for the upcoming ve
 
 ❗️ v3 is a major version that is not released yet! Documentation in this wiki should be used with version 3.0.0-SNAPSHOT ❗️
 
-See [getting started section](https://github.com/j-easy/easy-rules/wiki/getting-started)
+See [getting started](https://github.com/j-easy/easy-rules/wiki/getting-started) section
 
 # What is Easy Rules
 
