@@ -30,20 +30,14 @@ We will write one rule for each requirement:
 @Rule
 public class FizzRule {
 
-    private int input;
-
     @Condition
-    public boolean isFizz() {
-        return input % 5 == 0;
+    public boolean isFizz(@Fact("number") Integer number) {
+        return number % 5 == 0;
     }
 
     @Action
     public void printFizz() {
         System.out.print("fizz");
-    }
-
-    public void setInput(int input) {
-        this.input = input;
     }
 
     @Priority
@@ -58,20 +52,14 @@ public class FizzRule {
 @Rule
 public class BuzzRule {
 
-    private int input;
-
     @Condition
-    public boolean isBuzz() {
-        return input % 7 == 0;
+    public boolean isBuzz(@Fact("number") Integer number) {
+        return number % 7 == 0;
     }
 
     @Action
     public void printBuzz() {
         System.out.print("buzz");
-    }
-
-    public void setInput(int input) {
-        this.input = input;
     }
 
     @Priority
@@ -104,21 +92,16 @@ public class FizzBuzzRule extends CompositeRule {
 @Rule
 public class NonFizzBuzzRule {
 
-    private int input;
-
     @Condition
-    public boolean isNotFizzNorBuzz() {
-        // can return true here
-        return input % 5 != 0 || input % 7 != 0;
+    public boolean isNotFizzNorBuzz(@Fact("number") Integer number) {
+        // can return true, because this is the latest rule to trigger according to assigned priorities
+        // and in which case, the number is not fizz nor buzz
+        return number % 5 != 0 || number % 7 != 0;
     }
 
     @Action
-    public void printInput() {
-        System.out.print(input);
-    }
-
-    public void setInput(int input) {
-        this.input = input;
+    public void printInput(@Fact("number") Integer number) {
+        System.out.print(number);
     }
 
     @Priority
@@ -136,39 +119,29 @@ Here are some explanations of these rules:
 
 Note that we've set priorities so that rules are fired in the same order as the example from **Java Examples in a Nutshell**.
 
-Then, we have to register these rules in a Easy Rules engine and launch the tutorial with the following class:
+Then, we have to register these rules in a rules set and fire them using a rules engine:
 
 ```java
 public class FizzBuzzWithEasyRules {
-
     public static void main(String[] args) {
-
         // create rules engine
-        RulesEngine fizzBuzzEngine =
-         RulesEngineBuilder.aNewRulesEngine()
+        RulesEngine fizzBuzzEngine = aNewRulesEngine()
                 .withSkipOnFirstAppliedRule(true)
                 .withSilentMode(true)
                 .build();
 
         // create rules
-        FizzRule fizzRule = new FizzRule();
-        BuzzRule buzzRule = new BuzzRule();
-        FizzBuzzRule fizzBuzzRule
-            = new FizzBuzzRule(fizzRule, buzzRule);
-        NonFizzBuzzRule nonFizzBuzzRule = new NonFizzBuzzRule();
-
-        // register rules
-        fizzBuzzEngine.registerRule(fizzRule);
-        fizzBuzzEngine.registerRule(buzzRule);
-        fizzBuzzEngine.registerRule(fizzBuzzRule);
-        fizzBuzzEngine.registerRule(nonFizzBuzzRule);
+        Rules rules = new Rules();
+        rules.register(new FizzRule());
+        rules.register(new BuzzRule());
+        rules.register(new FizzBuzzRule(new FizzRule(), new BuzzRule()));
+        rules.register(new NonFizzBuzzRule());
 
         // fire rules
+        Facts facts = new Facts();
         for (int i = 1; i <= 100; i++) {
-            fizzRule.setInput(i);
-            buzzRule.setInput(i);
-            nonFizzBuzzRule.setInput(i);
-            fizzBuzzEngine.fireRules();
+            facts.add("number", i);
+            fizzBuzzEngine.fire(rules, facts);
             System.out.println();
         }
     }
@@ -180,8 +153,10 @@ Note that we have set the `skipOnFirstAppliedRule` parameter to skip subsequent 
 To run this tutorial, you can follow these instructions:
 
 ```
-$ git clone https://github.com/EasyRules/easyrules-tutorials.git
-$ cd easyrules-tutorials
+$ git clone https://github.com/j-easy/easy-rules.git
+$ cd easy-rules
+$ mvn install
+$ cd easy-rules-tutorials
 $ mvn install exec:java -P runFizzBuzzTutorial
 ```
 
