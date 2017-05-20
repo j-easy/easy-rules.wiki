@@ -22,7 +22,7 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 
 ```xml
 <dependency>
-    <groupId>jeasy</groupId>
+    <groupId>org.jeasy</groupId>
     <artifactId>easy-rules-core</artifactId>
     <version>3.0.0-SNAPSHOT</version>
 </dependency>
