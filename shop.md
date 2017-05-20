@@ -24,31 +24,28 @@ public class AgeRule extends BasicRule {
 
     private static final int ADULT_AGE = 18;
 
-    private Person person;
-
-    public AgeRule(Person person) {
-        super("AgeRule",
-              "Check if person's age is > 18 and
-               marks the person as adult", 1);
-        this.person = person;
+    public AgeRule() {
+        super("AgeRule", "Check if person's age is > 18 and marks the person as adult", 1);
     }
 
     @Override
-    public boolean evaluate() {
+    public boolean evaluate(Facts facts) {
+        Person person = (Person) facts.get("person");
         return person.getAge() > ADULT_AGE;
     }
 
     @Override
-    public void execute() {
+    public void execute(Facts facts) {
+        Person person = (Person) facts.get("person");
         person.setAdult(true);
-        System.out.printf("Person %s has been marked as adult",
-                            person.getName());
+        System.out.printf("Person %s has been marked as adult", person.getName());
+        System.out.println();
     }
     
 }
 ```
 
-As required, this rule class operates on a person that is passed at construction time.
+As required, this rule class operates on a person that is obtained from the set of facts.
 
 The `evaluate` method checks if the person's age is greater than 18.
 
@@ -61,25 +58,21 @@ Now, let's create a class for rule 2:
 ```java
 public class AlcoholRule extends BasicRule {
 
-    private Person person;
-
-    public AlcoholRule(Person person) {
-        super("AlcoholRule", 
-              "Children are not allowed to buy alcohol",
-               2);
-        this.person = person;
+    public AlcoholRule() {
+        super("AlcoholRule", "Children are not allowed to buy alcohol", 2);
     }
 
-    @Condition
-    public boolean evaluate() {
+    @Override
+    public boolean evaluate(Facts facts) {
+        Person person = (Person) facts.get("person");
         return !person.isAdult();
     }
 
-    @Action
-    public void execute(){
-        System.out.printf("Shop: Sorry %s,
-                you are not allowed to buy alcohol",
-                 person.getName());
+    @Override
+    public void execute(Facts facts){
+        Person person = (Person) facts.get("person");
+        System.out.printf("Shop: Sorry %s, you are not allowed to buy alcohol", person.getName());
+        System.out.println();
     }
 
 }
@@ -93,22 +86,23 @@ To launch the tutorial, we will use the following class:
 public class Launcher {
 
     public static void main(String[] args) {
-        //create a person instance
+        //create a person instance (fact)
         Person tom = new Person("Tom", 14);
-        System.out.println("Tom:
-                Hi! can I have some Vodka please?");
+        Facts facts = new Facts();
+        facts.add("person", tom);
 
-        //create a rules engine
+        // create a rules set
+        Rules rules = new Rules();
+        rules.register(new AgeRule());
+        rules.register(new AlcoholRule());
+
+        //create a rules engine and fire rules on known facts
         RulesEngine rulesEngine = aNewRulesEngine()
                 .named("shop rules engine")
                 .build();
 
-        //register rules
-        rulesEngine.registerRule(new AgeRule(tom));
-        rulesEngine.registerRule(new AlcoholRule(tom));
-
-        //fire rules
-        rulesEngine.fireRules();
+        System.out.println("Tom: Hi! can I have some Vodka please?");
+        rulesEngine.fire(rules, facts);
     }
 
 }
@@ -117,9 +111,11 @@ public class Launcher {
 To run the tutorial, please follow these instructions:
 
 ```
-$ git clone https://github.com/EasyRules/easyrules-tutorials.git
-$ cd easyrules-tutorials
-$ mvn install exec:java -P runShopTutorialPart1
+$ git clone https://github.com/j-easy/easy-rules.git
+$ cd easy-rules
+$ mvn install
+$ cd easy-rules-tutorials
+$ mvn install exec:java -P runShopTutorial
 ```
 
 You should get the following output:
