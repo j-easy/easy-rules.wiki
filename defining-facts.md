@@ -32,4 +32,4 @@ class WeatherRule {
 
 Paramters of type `Facts` will get injected all known facts (like in the `takeAnUmbrella` action method).
 
-If an injected fact is missing, the engine will throw a `RuntimeException` by default. You can change this behaviour by specifying the `skipOnMissingFact` parameter in order to silently skip the rule when a fact is missing.
+If an injected fact is missing, the engine will throw a `RuntimeException`.
