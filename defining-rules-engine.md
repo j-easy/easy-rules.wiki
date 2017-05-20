@@ -1,20 +1,17 @@
-Easy Rules engine holds a registry of rules with unique names. Each instance of Easy Rules engine can be seen as a separate namespace.
-
-Rules are applied according to their natural order (which is priority by default).
+Easy Rules default engine applies rules according to their natural order (which is priority by default).
 
 ## Create a rules engine
 
-To create a rules engine and register a rule, you can use the static method `RulesEngineBuilder.aNewEngineBuilder()`:
+To create a rules engine, you can use the static method `RulesEngineBuilder.aNewEngineBuilder()`:
 
 ```java
 RulesEngine rulesEngine = aNewEngineBuilder().build();
-rulesEngine.registerRule(myRule);
 ```
 
 You can then fire registered rules as follows:
 
 ```java
-rulesEngine.fireRules();
+rulesEngine.fire(rules, facts);
 ```
 
 ## Rules engine parameters
@@ -82,8 +79,7 @@ RulesEngine rulesEngine = aNewRulesEngine()
     .build();
 ```
 
-All parameters are encapsulated in the `RulesEngineParameters` class. If you want to get parameters from your engine,
-you can use the following snippet:
+All parameters are encapsulated in the `RulesEngineParameters` class. If you want to get parameters from your engine, you can use the following snippet:
 
 ```java
 RulesEngineParameters parameters = myEngine.getParameters();
