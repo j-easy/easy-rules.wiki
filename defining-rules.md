@@ -93,14 +93,7 @@ public class MyRule {
 The `@Condition` annotation marks the method to execute to evaluate the rule conditions.
 This method must be public, may have one or more parameters annotated with `@Fact` and return a boolean type. Only one method can be annotated with `@Condition` annotation.
 
-The `@Action` annotation marks methods to execute to perform rule actions. Rules can have multiple actions.
-
-<div class="note info">
-  <h5>Actions can be executed in a specified order</h5>
-  <p>You can also define the execution order of actions with the
-  <em>order</em> attribute:<br/><em>@Action(order = 1)</em><br/>By default, the order of an action is 0.</p>
-</div>
-
+The `@Action` annotation marks methods to execute to perform rule actions. Rules can have multiple actions. Actions can be executed in a specified order using the <em>order</em> attribute. By default, the order of an action is 0.
 
 ## Composite rules
 
@@ -122,8 +115,11 @@ myCompositeRule.addRule(myRule1);
 myCompositeRule.addRule(myRule2);
 
 //Register the composite rule as a regular rule
-RulesEngine rulesEngine = aNewRulesEngine().build();
-rulesEngine.registerRule(myCompositeRule);
+Rules rules = new Rules();
+rules.register(myCompositeRule);
+
+RulesEngine rulesEngine = new DefaultRulesEngine();
+rulesEngine.fire(rules, someFacts);
 ```
 
 ## Rules priorities
@@ -132,8 +128,6 @@ Each rule in Easy Rules has a priority. This represents the default order in whi
  By default, lower values represent higher priorities.
  To override this behavior, you should override the `compareTo` method to provide a custom priority strategy.
 
-* If you decided to extend the `BasicRule` class, you can specify rule priority at construction time or by overriding
-the `getPriority()` method
+* If you decided to extend the `BasicRule` class, you can specify rule priority at construction time or by overriding the `getPriority()` method
 
-* If your rule is a annotated POJO, you should annotate the method that provides priority with `@Priority` annotation.
-This method must be public, have no arguments and return an Integer type
+* If your rule is a annotated POJO, you should annotate the method that provides priority with `@Priority` annotation. This method must be public, have no arguments and return an Integer type.
