@@ -1,4 +1,4 @@
-`Facts` API is an abstraction of the set of facts rules should be checked against. Internally, `Facts` holds a `Set<String, Object>`, this means that:
+The `Facts` API is an abstraction of the set of facts rules should be checked against. Internally, `Facts` holds a `Set<String, Object>`, this means that:
 
 * Facts are named and should have a unique name
 * Any Java object can act as a fact
@@ -32,4 +32,4 @@ class WeatherRule {
 
 Paramters of type `Facts` will get injected all known facts (like in the `takeAnUmbrella` action method).
 
-If an injected fact is missing, the engine will throw a `RuntimeException` by default. You can change this behaviour by specifying the `skipOnMissingFact` parameter in order to silently skip the rule when a fact is missing
+If an injected fact is missing, the engine will throw a `RuntimeException` by default. You can change this behaviour by specifying the `skipOnMissingFact` parameter in order to silently skip the rule when a fact is missing.
