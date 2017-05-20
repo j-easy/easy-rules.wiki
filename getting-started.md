@@ -1,12 +1,6 @@
 ## Prerequisite
 
-Easy Rules is a Java library. It requires a Java runtime. The following table summarizes minimum Java versions needed for each Easy Rules version:
-
-|Easy Rules version|Java version|
-|------------------|------------|
-|3.x|1.8+|
-|2.x|1.7+|
-|1.x|1.6+|
+Easy Rules is a Java library. It requires a Java 1.7+ runtime.
 
 ## Building from source
 
@@ -15,22 +9,22 @@ To build Easy Rules from sources, you need to have [git](http://www.git-scm.com)
 Please follow these instructions :
 
 ```
-$ git clone https://github.com/EasyRules/easyrules.git
-$ cd easyrules
+$ git clone https://github.com/j-easy/easy-rules.git
+$ cd easy-rules
 $ mvn install
 ```
 
 ## Use with maven
 
-Easy Rules is a single jar file with no dependencies. You have to add the jar **_easyrules-core-2.4.0.jar_** to your application's classpath.
+Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.0.0-SNAPSHOT.jar_** to your application's classpath.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
 ```xml
 <dependency>
-    <groupId>org.easyrules</groupId>
-    <artifactId>easyrules-core</artifactId>
-    <version>2.4.0</version>
+    <groupId>jeasy</groupId>
+    <artifactId>easy-rules-core</artifactId>
+    <version>3.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -41,9 +35,9 @@ In order to generate a quick start project, just run the following command:
 
 ```
 $>mvn archetype:generate \
-    -DarchetypeGroupId=org.easyrules \
-    -DarchetypeArtifactId=easyrules-archetype \
-    -DarchetypeVersion=2.4.0
+    -DarchetypeGroupId=org.jeasy \
+    -DarchetypeArtifactId=easy-rules-archetype \
+    -DarchetypeVersion=3.0.0-SNAPSHOT
 ```
 
 You will be asked for your project's groupId, artifactId, version and base package. Once finished, you will get a fully 
