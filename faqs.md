@@ -79,6 +79,8 @@ Yes. Easy Rules has been made Android compatible since version 1.3
 
 Sure. Easy Rules is very lightweight and can be used both in a standalone application or embedded in an application server, a servlet container or a dependency injection container.
 
+You can find an example of how to use Easy Rules in a web application [here](https://github.com/j-easy/easy-rules/wiki/web-app)
+
 ## <a name="6"></a>[6. How to deal with thread safety?](#6)
 
 Starting from v3, rules in Easy Rules are stateless, so they are thread safe. The rules engine is also thread safe and can be shared between threads.
