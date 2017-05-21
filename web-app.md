@@ -106,3 +106,23 @@ public class IndexServlet extends HttpServlet {
 
 To run this tutorial, please proceed as follows:
 
+```
+$ git clone https://github.com/j-easy/easy-rules.git
+$ cd easy-rules
+$ mvn install
+$ cd easy-rules-tutorials
+$ java -cp "classes:dependency/*" org.jeasy.rules.tutorials.web.Webapp `pwd`/easy-rules-tutorials-3.0.0-SNAPSHOT
+```
+
+The web application should be up and running waiting for requests on `http://localhost:8080/index`.
+
+Let's try some requests! Open a second terminal and run the following:
+
+```
+$ curl localhost:8080/index
+Welcome!
+$ curl "localhost:8080/index?suspicious=true"
+Access denied
+```
+
+You should get "Access denied" for all suspicious requests.
