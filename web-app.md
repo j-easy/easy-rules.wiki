@@ -110,7 +110,7 @@ To run this tutorial, please proceed as follows:
 $ git clone https://github.com/j-easy/easy-rules.git
 $ cd easy-rules
 $ mvn install
-$ cd easy-rules-tutorials
+$ cd easy-rules-tutorials/target
 $ java -cp "classes:dependency/*" org.jeasy.rules.tutorials.web.Webapp `pwd`/easy-rules-tutorials-3.0.0-SNAPSHOT
 ```
 
