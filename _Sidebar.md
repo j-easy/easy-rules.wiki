@@ -12,6 +12,7 @@
   * [[Hello World|hello-world]]
   * [[Fizz Buzz|fizz-buzz]]
   * [[Shop|shop]]
+  * [[Web application|web-app]]
 
 * Get involved
   * [Release notes](https://github.com/EasyRules/easyrules/releases)
