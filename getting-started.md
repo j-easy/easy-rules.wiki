@@ -44,6 +44,7 @@ You will be asked for your project's groupId, artifactId, version and base packa
 functional sample application that you can run with the following command:
 
 ```
+&>cd ${artifactId}
 $>mvn compile exec:java -Dexec.mainClass=${your.base.package}.Launcher
 ```
 
