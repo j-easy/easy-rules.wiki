@@ -70,7 +70,7 @@ public class SuspiciousRequestFilter implements Filter {
 }
 ```
 
-For each incoming request, the filter creates a fact with request and apply the rules. Of course, we can have multiple rules to filter request.
+For each incoming request, the filter creates a fact with the request and apply the rules. Of course, we can have multiple rules to filter requests.
 
 Now let's create a servlet and see if the filter works as expected:
 
