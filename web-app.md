@@ -1,5 +1,5 @@
 In this tutorial, we will use Easy Rules in a web application. The goal is to write a rule to deny access to suspicious requests. A suspicious request may be detected based on IP address, user agent, or any other criteria.
-In this tutorial, we will consider a request as suspicious if it contains a request parameter `suspicious` for simplicity.
+To keep this tutorial simple, we will consider a request as suspicious if it contains a request parameter `suspicious` .
 
 First, let's create the rule:
 
