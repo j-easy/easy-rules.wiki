@@ -28,6 +28,15 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 </dependency>
 ```
 
+To use a snapshot version, you need to decalre sonatype's snapshot repository:
+
+```xml
+<repository>
+    <id>ossrh</id>
+    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+</repository>
+```
+
 ## Quick start archetype
 
 The quick start archetype generates a skeleton project with the right dependency to Easy Rules. 
