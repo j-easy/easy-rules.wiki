@@ -17,7 +17,7 @@ public interface Rule {
 
     /**
     * This method encapsulates the rule's conditions.
-    * @return true if the rule should be applied given the provided facts, false else
+    * @return true if the rule should be applied given the provided facts, false otherwise
     */
     boolean evaluate(Facts facts);
 
