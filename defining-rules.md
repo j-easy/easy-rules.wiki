@@ -57,7 +57,7 @@ public class MyRule extends BasicRule {
 
     @Override
     public void execute(Facts facts) throws Exception {
-        //my actions
+        //my rule actions
     }
 
 }
