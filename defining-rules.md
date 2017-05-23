@@ -134,7 +134,7 @@ Each rule in Easy Rules has a priority. This represents the default order in whi
 
 ## Using the Rules API
 
-A set of rules in Easy Rules is represented by the `Rules` API. IT can be used as follows:
+A set of rules in Easy Rules is represented by the `Rules` API. It can be used as follows:
 
 ```java
 Rules rules = new Rules();
