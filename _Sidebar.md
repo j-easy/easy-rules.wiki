@@ -15,5 +15,5 @@
   * [[Web application|web-app]]
 
 * Get involved
-  * [Release notes](https://github.com/EasyRules/easyrules/releases)
+  * [Release notes](https://github.com/j-easy/easy-rules/releases)
   * [[FAQs|faqs]]
