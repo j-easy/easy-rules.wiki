@@ -157,7 +157,7 @@ $ git clone https://github.com/j-easy/easy-rules.git
 $ cd easy-rules
 $ mvn install
 $ cd easy-rules-tutorials
-$ mvn install exec:java -P runFizzBuzzTutorial
+$ mvn exec:java -P runFizzBuzzTutorial
 ```
 
 You should get the following output:
