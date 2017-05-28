@@ -29,7 +29,7 @@ public class SuspiciousRequestRule {
 }
 ```
 
-This rule will applied by a servlet filter that will intercept all requests. The servlet filter uses a rules engine to apply this rule. Here is the filter:
+This rule will applied by a servlet filter that intercepts all requests. The servlet filter uses a rules engine to apply this rule. Here is the filter:
 
 ```java
 import org.jeasy.rules.api.Facts;
