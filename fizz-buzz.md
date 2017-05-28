@@ -140,7 +140,7 @@ public class FizzBuzzWithEasyRules {
         // fire rules
         Facts facts = new Facts();
         for (int i = 1; i <= 100; i++) {
-            facts.add("number", i);
+            facts.put("number", i);
             fizzBuzzEngine.fire(rules, facts);
             System.out.println();
         }
@@ -272,6 +272,5 @@ In this tutorial, you have seen how to create rules, compose them and fire them 
 Easy Rules implementation of FizzBuzz my appear an overkill compared to the naive solution. This is true!
 Don't use Easy Rules to implement FizzBuzz application. We have used it here for demonstration purpose.
 
-But when you start to have dozen of business rules, a naive solution with multiple nested if/then/else statements will
-quickly become hard to read, understand, test and maintain.
+But when you start to have dozen of business rules, a naive solution with multiple nested if/then/else statements will quickly become hard to read, understand, test and maintain.
 With Easy Rules, you can design rules to do one thing (and do it well), that are easy to read, understand, unit test and compose.
