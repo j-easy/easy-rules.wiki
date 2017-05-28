@@ -46,7 +46,7 @@ $ git clone https://github.com/j-easy/easy-rules.git
 $ cd easy-rules
 $ mvn install
 $ cd easy-rules-tutorials
-$ mvn install exec:java -P runHelloWorldTutorial
+$ mvn exec:java -P runHelloWorldTutorial
 ```
 
 You should get the following output:
