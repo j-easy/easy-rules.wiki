@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.0.0-SNAPSHOT.jar_** to your application's classpath.
+Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.0.0.jar_** to your application's classpath.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -24,7 +24,7 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-rules-core</artifactId>
-    <version>3.0.0-SNAPSHOT</version>
+    <version>3.0.0</version>
 </dependency>
 ```
 
@@ -46,7 +46,7 @@ In order to generate a quick start project, just run the following command:
 $>mvn archetype:generate \
     -DarchetypeGroupId=org.jeasy \
     -DarchetypeArtifactId=easy-rules-archetype \
-    -DarchetypeVersion=3.0.0-SNAPSHOT
+    -DarchetypeVersion=3.0.0
 ```
 
 You will be asked for your project's groupId, artifactId, version and base package. Once finished, you will get a fully 
