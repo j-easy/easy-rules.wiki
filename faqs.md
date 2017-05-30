@@ -6,8 +6,8 @@ over a set of ordered rules and execute them when their conditions are met. This
 
 ## <a name="2"></a>[2. I would like to return a value upon a rule execution, how to do that?](#2)
 
-By design, rules do not return values. A rule action is not a function (that return a value), it should be considered as an action that have  side effect, for example, adding a new facts to the set of known facts.
-But you can always make your rules return a result after execution. Here is an example:
+By design, rules do not return values. A rule action is not a function (that returns a value), it should be considered as an action that have side effect, for example, adding a new fact to the set of known facts.
+But you can always make your rule return a result after execution. Here is an example:
 
 ```java
 @Rule(name = "my rule")
@@ -45,9 +45,9 @@ public static class MyRule<T> {
 }
 ```
 
-This rule will return a result if it executes successfully. After firing rules, you query the `executed` flag on your rule instance and get the execution result.
+This rule will return a result if it is successfully executed. After firing rules, you query the `executed` flag on your rule instance and get the execution result.
 
-Anther way is to add the result of the rule to the set of known facts:
+Another way is to add the result of the rule to the set of known facts:
 
 ```java
 @Rule(name = "my rule")
