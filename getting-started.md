@@ -28,7 +28,9 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 </dependency>
 ```
 
-To use a snapshot version, you need to decalre sonatype's snapshot repository:
+## Use a snapshot version
+
+The current development version is `3.1.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repository>
@@ -36,6 +38,8 @@ To use a snapshot version, you need to decalre sonatype's snapshot repository:
     <url>https://oss.sonatype.org/content/repositories/snapshots</url>
 </repository>
 ```
+
+or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/3.1.0-SNAPSHOT/).
 
 ## Quick start archetype
 
