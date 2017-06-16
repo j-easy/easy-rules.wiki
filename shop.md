@@ -38,8 +38,7 @@ public class AgeRule extends BasicRule {
     public void execute(Facts facts) {
         Person person = (Person) facts.get("person");
         person.setAdult(true);
-        System.out.printf("Person %s has been marked as adult", person.getName());
-        System.out.println();
+        System.out.println("Person %s has been marked as adult", person.getName());
     }
     
 }
@@ -71,8 +70,7 @@ public class AlcoholRule extends BasicRule {
     @Override
     public void execute(Facts facts){
         Person person = (Person) facts.get("person");
-        System.out.printf("Shop: Sorry %s, you are not allowed to buy alcohol", person.getName());
-        System.out.println();
+        System.out.println("Shop: Sorry %s, you are not allowed to buy alcohol", person.getName());
     }
 
 }
