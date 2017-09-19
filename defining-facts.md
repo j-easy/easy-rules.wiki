@@ -30,6 +30,6 @@ class WeatherRule {
 }
 ```
 
-Paramters of type `Facts` will get injected all known facts (like in the `takeAnUmbrella` action method).
+Parameters of type `Facts` will get injected all known facts (like in the `takeAnUmbrella` action method).
 
 If an injected fact is missing, the engine will throw a `RuntimeException`.
