@@ -95,9 +95,7 @@ public class Launcher {
         rules.register(new AlcoholRule());
 
         //create a rules engine and fire rules on known facts
-        RulesEngine rulesEngine = aNewRulesEngine()
-                .named("shop rules engine")
-                .build();
+        RulesEngine rulesEngine = new DefaultRulesEngine();
 
         System.out.println("Tom: Hi! can I have some Vodka please?");
         rulesEngine.fire(rules, facts);
