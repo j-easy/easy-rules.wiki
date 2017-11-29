@@ -124,11 +124,10 @@ Then, we have to register these rules in a rules set and fire them using a rules
 ```java
 public class FizzBuzzWithEasyRules {
     public static void main(String[] args) {
-        // create rules engine
-        RulesEngine fizzBuzzEngine = aNewRulesEngine()
-                .withSkipOnFirstAppliedRule(true)
-                .withSilentMode(true)
-                .build();
+        // create a rules engine
+        RulesEngineParameters parameters = new RulesEngineParameters();
+        parameters.setSkipOnFirstAppliedRule(true);
+        RulesEngine fizzBuzzEngine = new DefaultRulesEngine(parameters);
 
         // create rules
         Rules rules = new Rules();
