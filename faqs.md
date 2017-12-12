@@ -83,7 +83,7 @@ You can find an example of how to use Easy Rules in a web application [here](htt
 
 ## 6. How to deal with thread safety?
 
-Starting from v3, rules in Easy Rules are stateless, so they are thread safe. The rules engine is also thread safe and can be shared between threads.
+Starting from v3, rules in Easy Rules are stateless, so they are thread safe. The rules engine is also thread safe and can be shared between threads. However, a `Facts` object is **not** thread safe, each thread should have its own set of data to work on.
 
 ## 7. I have another question, how do I do?
 
