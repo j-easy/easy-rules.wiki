@@ -8,6 +8,7 @@
   * [[Defining rules engine|defining-rules-engine]]
   * [[Defining rules listener|defining-rules-listener]]
   * [[Defining rules engine listener|defining-rules-engine-listener]]
+  * [[Expression Language support|expression-language-support]]
 
 * Tutorials
   * [[Hello World|hello-world]]
