@@ -1,5 +1,4 @@
-This tutorial shows how to use [MVEL](https://www.github.com/mvel/mvel) with Easy Rules. The goal is to implement a simple shop application with the following requirement: deny children from buying alcohol.
-The minimum legal age to be considered as adult is 18. The shop customers are represented by the _Person_ class:
+This tutorial shows how to use [MVEL](https://www.github.com/mvel/mvel) with Easy Rules. MVEL support was added in v3.1 and is provided in the `easy-rules-mvel` module. This module contains APIs to define rules using MVEL. We will use these APIs in this tutorial. The goal is to implement a simple shop application with the following requirement: deny children from buying alcohol. The minimum legal age to be considered as adult is 18. The shop customers are represented by the _Person_ class:
 
 ```java
 public class Person {
@@ -17,7 +16,7 @@ We will define the following rules:
 
 Rule 1 should be fired **_before_** rule 2. We will set rule 1 priority to 1 and rule 2 priority to 2 so that Easy Rules engine fire them in this order.
 
-MVEL support in Easy Rules is provided in the `easy-rules-mvel` module. This module contains APIs to define rules using MVEL. We will use these APIs in this tutorial. First, let's create a `MVELRule` for rule 1:
+First, let's create a `MVELRule` for rule 1:
 
 ```java
 MVELRule ageRule = new MVELRule()
