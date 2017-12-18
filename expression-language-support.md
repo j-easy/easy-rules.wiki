@@ -1,4 +1,4 @@
-As of version 3.1, Easy Rules provides support for defining rules using an Expression Language with [MVEL](https://www.github.com/mvel/mvel). Support for other Expression Language libraries (Spring Expression Language (SpEL), JbossEL, etc) will be added in future releases.
+As of version 3.1, Easy Rules provides support for defining rules with [MVEL](https://www.github.com/mvel/mvel). Support for other Expression Language libraries (Spring Expression Language (SpEL), JbossEL, etc) will be added in future releases.
 
 MVEL support is provided through the `easy-rules-mvel` module. This module provides APIs to define conditions, actions and rules.
 
