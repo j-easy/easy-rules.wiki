@@ -125,8 +125,7 @@ Then, we have to register these rules in a rules set and fire them using a rules
 public class FizzBuzzWithEasyRules {
     public static void main(String[] args) {
         // create a rules engine
-        RulesEngineParameters parameters = new RulesEngineParameters();
-        parameters.setSkipOnFirstAppliedRule(true);
+        RulesEngineParameters parameters = new RulesEngineParameters().skipOnFirstAppliedRule(true);
         RulesEngine fizzBuzzEngine = new DefaultRulesEngine(parameters);
 
         // create rules
