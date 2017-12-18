@@ -52,12 +52,6 @@ Easy Rules engine can be configured with the following parameters:
         <td>no</td>
         <td>false</td>
     </tr>
-    <tr>
-        <td>silentMode</td>
-        <td>boolean</td>
-        <td>no</td>
-        <td>false</td>
-    </tr>
     </tbody>
 </table>
 
@@ -65,21 +59,20 @@ Easy Rules engine can be configured with the following parameters:
 * The `skipOnFirstFailedRule` parameter tells the engine to skip next rules when a rule fails.
 * The `skipOnFirstNonTriggeredRule` parameter tells the engine to skip next rules a rule is not triggered.
 * The `rulePriorityThreshold` parameter tells the engine to skip next rules if priority exceeds the defined threshold.
-* The `silentMode` allows you to mute all loggers when needed.
 
-You can specify these parameters through the `RulesEngineBuilder` API:
+You can specify these parameters using the `RulesEngineParameters` API:
 
 ```java
-RulesEngine rulesEngine = aNewRulesEngine()
-    .withRulePriorityThreshold(10)
-    .withSkipOnFirstAppliedRule(true)
-    .withSkipOnFirstFailedRule(true)
-    .withSkipOnFirstNonTriggeredRule(true)
-    .withSilentMode(true)
-    .build();
+RulesEngineParameters parameters = new RulesEngineParameters()
+    .rulePriorityThreshold(10)
+    .skipOnFirstAppliedRule(true)
+    .skipOnFirstFailedRule(true)
+    .skipOnFirstNonTriggeredRule(true);
+
+RulesEngine rulesEngine = new DefaultRulesEngine(parameters);
 ```
 
-All parameters are encapsulated in the `RulesEngineParameters` class. If you want to get parameters from your engine, you can use the following snippet:
+If you want to get parameters from your engine, you can use the following snippet:
 
 ```java
 RulesEngineParameters parameters = myEngine.getParameters();
