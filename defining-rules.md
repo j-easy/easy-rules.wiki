@@ -6,7 +6,7 @@ Most business rules can be represented by the following definition:
 * _Description_: a brief description of the rule
 * _Priority_: rule priority regarding to other rules
 * _Facts_: A set of known facts at the time of firing rules
-* _Conditions_: set of conditions that should be satisfied given a set of facts in order to apply the rule
+* _Conditions_: set of conditions that should be satisfied given some facts in order to apply the rule
 * _Actions_: set of actions to perform when conditions are satisfied (and that may add/remove/modify facts)
 
 Easy Rules provides an abstraction for each of these key points to define business rules.
