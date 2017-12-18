@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.0.0.jar_** to your application's classpath.
+Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.1.0.jar_** to your application's classpath.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -24,13 +24,13 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-rules-core</artifactId>
-    <version>3.0.0</version>
+    <version>3.1.0</version>
 </dependency>
 ```
 
 ## Use a snapshot version
 
-The current development version is `3.1.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
+The current development version is `3.2.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repository>
@@ -39,7 +39,7 @@ The current development version is `3.1.0-SNAPSHOT`. To use this snapshot versio
 </repository>
 ```
 
-or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/3.1.0-SNAPSHOT/).
+or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/3.2.0-SNAPSHOT/).
 
 ## Quick start archetype
 
@@ -50,7 +50,7 @@ In order to generate a quick start project, just run the following command:
 $>mvn archetype:generate \
     -DarchetypeGroupId=org.jeasy \
     -DarchetypeArtifactId=easy-rules-archetype \
-    -DarchetypeVersion=3.0.0
+    -DarchetypeVersion=3.1.0
 ```
 
 You will be asked for your project's groupId, artifactId, version and base package. Once finished, you will get a fully 
