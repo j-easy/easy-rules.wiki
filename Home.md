@@ -10,6 +10,7 @@ Easy Rules is a simple yet powerful Java rules engine providing the following fe
 * POJO based development
 * Useful abstractions to define business rules and apply them easily
 * The ability to create composite rules from primitive ones
+* The ability to define rules in Expression Language
 
 In a very interesting <a href="http://martinfowler.com/bliki/RulesEngine.html" target="_blank">article</a> about rules engines, <a href="http://martinfowler.com/" target="_blank">Martin Fowler</a> says:
 
