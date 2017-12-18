@@ -143,7 +143,3 @@ rules.register(myRule2);
 ```
 
 `Rules` represents a namespace for registered rules. Hence, each registered rule must have a unique name within this namespace.
-
-## The `Facts` API
-
-Facts are represented by the `Facts` class which is a map of named objects.
