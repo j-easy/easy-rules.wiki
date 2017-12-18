@@ -1,4 +1,4 @@
-In this tutorial, we have a shop application and we would like to implement the following requirement: deny children from buying alcohol.
+This tutorial shows how to use [MVEL](https://www.github.com/mvel/mvel) with Easy Rules. The goal is to implement a simple shop application with the following requirement: deny children from buying alcohol.
 The minimum legal age to be considered as adult is 18. The shop customers are represented by the _Person_ class:
 
 ```java
@@ -17,84 +17,65 @@ We will define the following rules:
 
 Rule 1 should be fired **_before_** rule 2. We will set rule 1 priority to 1 and rule 2 priority to 2 so that Easy Rules engine fire them in this order.
 
-First, let's create a class for rule 1:
+MVEL support in Easy Rules is provided in the `easy-rules-mvel` module. This module contains APIs to define rules using MVEL. We will use these APIs in this tutorial. First, let's create a `MVELRule` for rule 1:
 
 ```java
-public class AgeRule extends BasicRule {
-
-    private static final int ADULT_AGE = 18;
-
-    public AgeRule() {
-        super("AgeRule", "Check if person's age is > 18 and marks the person as adult", 1);
-    }
-
-    @Override
-    public boolean evaluate(Facts facts) {
-        Person person = (Person) facts.get("person");
-        return person.getAge() > ADULT_AGE;
-    }
-
-    @Override
-    public void execute(Facts facts) {
-        Person person = (Person) facts.get("person");
-        person.setAdult(true);
-        System.out.println("Person %s has been marked as adult", person.getName());
-    }
-    
-}
+MVELRule ageRule = new MVELRule()
+        .name("age rule")
+        .description("Check if person's age is > 18 and marks the person as adult")
+        .priority(1)
+        .when("person.age > 18")
+        .then("person.setAdult(true);");
 ```
 
-As required, this rule class operates on a person that is obtained from the set of facts.
+As required, this rule operates on a person that will be obtained from the set of facts.
+It will check if the person's age is greater than 18 and mark it as adult by setting the `adult` flag.
 
-The `evaluate` method checks if the person's age is greater than 18.
+The `ageRule` is defined in a programmatic way through the `MVELRule` class. There is another way to define `MVELRule`s in a more declarative way through a rule descriptor. We will use this approach to define the second rule:
 
-The `execute` will mark the person as adult by setting the `adult` flag.
+```yml
+name: "alcohol rule"
+description: "children are not allowed to buy alcohol"
+priority: 2
+condition: "person.isAdult() == false"
+actions:
+  - "System.out.println(\"Shop: Sorry, you are not allowed to buy alcohol\");"
+```
 
-Finally, the third constructor argument which represents the rule priority is set to 1 to tells Easy Rules engine to fire this rule in first order.
-
-Now, let's create a class for rule 2:
+This `alcohol-rule.yml` file defines all information needed to create the second rule. We can now use the `MVELRuleFactory` to create a `MVELRule` from this file:
 
 ```java
-public class AlcoholRule extends BasicRule {
-
-    public AlcoholRule() {
-        super("AlcoholRule", "Children are not allowed to buy alcohol", 2);
-    }
-
-    @Override
-    public boolean evaluate(Facts facts) {
-        Person person = (Person) facts.get("person");
-        return !person.isAdult();
-    }
-
-    @Override
-    public void execute(Facts facts){
-        Person person = (Person) facts.get("person");
-        System.out.println("Shop: Sorry %s, you are not allowed to buy alcohol", person.getName());
-    }
-
-}
+MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
 ```
 
-As for rule 1, the class operates on a person instance and prints the denial message for children.
+As for rule 1, this rule operates on a person instance and prints the denial message for children.
 
 To launch the tutorial, we will use the following class:
 
 ```java
 public class Launcher {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         //create a person instance (fact)
         Person tom = new Person("Tom", 14);
         Facts facts = new Facts();
         facts.put("person", tom);
 
-        // create a rules set
-        Rules rules = new Rules();
-        rules.register(new AgeRule());
-        rules.register(new AlcoholRule());
+        // create rules
+        MVELRule ageRule = new MVELRule()
+                .name("age rule")
+                .description("Check if person's age is > 18 and marks the person as adult")
+                .priority(1)
+                .when("person.age > 18")
+                .then("person.setAdult(true);");
+        MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
 
-        //create a rules engine and fire rules on known facts
+        // create a rule set
+        Rules rules = new Rules();
+        rules.register(ageRule);
+        rules.register(alcoholRule);
+
+        //create a default rules engine and fire rules on known facts
         RulesEngine rulesEngine = new DefaultRulesEngine();
 
         System.out.println("Tom: Hi! can I have some Vodka please?");
@@ -118,9 +99,17 @@ You should get the following output:
 
 ```
 Tom: Hi! can I have some Vodka please?
-INFO: Rule alcoholRule triggered.
-Shop: Sorry Tom, you are not allowed to buy alcohol
-INFO: Rule alcoholRule performed successfully.
+INFO: Engine parameters { skipOnFirstAppliedRule = false, skipOnFirstNonTriggeredRule = false, skipOnFirstFailedRule = false, priorityThreshold = 2147483647 }
+INFO: Registered rules:
+INFO: Rule { name = 'age rule', description = 'Check if person's age is > 18 and marks the person as adult', priority = '1'}
+INFO: Rule { name = 'alcohol rule', description = 'children are not allowed to buy alcohol', priority = '2'}
+INFO: Known facts:
+INFO: Fact { person : Person{name='Tom', age=14, adult=false} }
+INFO: Rules evaluation started
+INFO: Rule 'age rule' has been evaluated to false, it has not been executed
+INFO: Rule 'alcohol rule' triggered
+Shop: Sorry, you are not allowed to buy alcohol
+INFO: Rule 'alcohol rule' performed successfully
 ```
 
 As expected, since Tom's age is under 18, he has not been allowed to buy alcohol.
