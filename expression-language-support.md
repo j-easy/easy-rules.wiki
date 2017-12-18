@@ -2,7 +2,7 @@ As of version 3.1, Easy Rules provides support for defining rules using an Expre
 
 MVEL support is provided through the `easy-rules-mvel` module. This module provides APIs to define conditions, actions and rules.
 
-# Define rules in a programmatic way
+## Define rules in a programmatic way
 
 Conditions, actions and rules are represented respectively by the `MVELCondition`, `MVELAction` and `MVELRule` classes. You can define your rule with a fluent API as follows:
 
@@ -15,7 +15,7 @@ Rule ageRule = new MVELRule()
         .then("person.setAdult(true);");
 ```
 
-# Create rules from a rule descriptor
+## Create rules from a rule descriptor
 
 You can also define a rule in a descriptor file and use the `MVELRuleFactory` to create a rule from the descriptor. Here is an example `alcohol-rule.yml`:
 
