@@ -19,7 +19,7 @@ Rule 1 should be fired **_before_** rule 2. We will set rule 1 priority to 1 and
 First, let's create a `MVELRule` for rule 1:
 
 ```java
-MVELRule ageRule = new MVELRule()
+Rule ageRule = new MVELRule()
         .name("age rule")
         .description("Check if person's age is > 18 and marks the person as adult")
         .priority(1)
@@ -44,7 +44,7 @@ actions:
 This `alcohol-rule.yml` file defines all information needed to create the second rule. We can now use the `MVELRuleFactory` to create a `MVELRule` from this file:
 
 ```java
-MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
+Rule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
 ```
 
 As for rule 1, this rule operates on a person instance and prints the denial message for children.
@@ -61,13 +61,13 @@ public class Launcher {
         facts.put("person", tom);
 
         // create rules
-        MVELRule ageRule = new MVELRule()
+        Rule ageRule = new MVELRule()
                 .name("age rule")
                 .description("Check if person's age is > 18 and marks the person as adult")
                 .priority(1)
                 .when("person.age > 18")
                 .then("person.setAdult(true);");
-        MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
+        Rule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
 
         // create a rule set
         Rules rules = new Rules();
