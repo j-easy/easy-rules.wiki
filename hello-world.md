@@ -52,10 +52,7 @@ $ mvn exec:java -P runHelloWorldTutorial
 You should get the following output:
 
 ```
-INFO: Rule priority threshold: 2,147,483,647
-INFO: Skip on first applied rule: false
-INFO: Skip on first failed rule: false
-INFO: Skip on first non triggered rule: false
+INFO: Engine parameters { skipOnFirstAppliedRule = false, skipOnFirstNonTriggeredRule = false, skipOnFirstFailedRule = false, priorityThreshold = 2147483647 }
 INFO: Registered rules:
 INFO: Rule { name = 'Hello World rule', description = 'Always say hello world', priority = '2147483646'}
 INFO: Rules evaluation started
