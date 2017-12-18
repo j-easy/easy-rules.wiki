@@ -53,9 +53,8 @@ You can implement this interface to provide custom behavior to execute before/af
 To register your listener, use the following snippet:
  
 ```java
-RulesEngine rulesEngine = aNewRulesEngine()
-    .withRuleListener(myRuleListener)
-    .build();
+DefaultRulesEngine rulesEngine = new DefaultRulesEngine();
+rulesEngine.registerRuleListener(myRuleListener);
 ```
 
 You can register as many listeners as you want, they will be executed in their registration order.
