@@ -28,8 +28,7 @@ public interface RulesEngineListener {
 }
 ```
 
-You can implement this interface to provide custom behavior to execute before/after firing the whole rule set.
-To register your listener, use the following snippet:
+Unlike the `RuleListener` that is executed for each rule, the `RulesEngineListener` allows you to provide custom behavior before/after firing the whole rule set. To register your listener, use the following snippet:
  
 ```java
 DefaultRulesEngine rulesEngine = new DefaultRulesEngine();
