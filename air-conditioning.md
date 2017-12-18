@@ -1,4 +1,4 @@
-This tutorial shows an example of how to use the `InferenceRulesEngine`. We would like to implement a simple air conditioning system: Given the temperature as a fact, when it is hot, then the system should cool the air until a certain degree. We consider 25 degrees as the threshold for "hot".
+This tutorial shows an example of how to use the `InferenceRulesEngine`. We would like to implement a simple air conditioning system with the following requirement: Given the temperature as a fact, when it is hot, then the system should cool the air until a certain degree. We consider 25 degrees as the threshold for "hot".
 
 First, let's create a condition to define when it is "hot":
 
@@ -46,7 +46,7 @@ Rule airConditioningRule = new RuleBuilder()
         .build();
 ```
 
-In the previous snippet, we use the static methods `itIsHot()` and `decreaseTemperature()` defined respectively in `HighTemperatureCondition` and `DecreaseTemperatureAction`.
+Here we use the static methods `itIsHot()` and `decreaseTemperature()` defined respectively in `HighTemperatureCondition` and `DecreaseTemperatureAction`.
 
 Finally, let's use a `InferenceRulesEngine` to fire this rule:
 
@@ -112,4 +112,4 @@ INFO: Selecting candidate rules based on the following facts: [ { temperature : 
 INFO: No candidate rules found for facts: [ { temperature : 25 } ]
 ```
 
-As you can see, the `InferenceRulesEngine` will continuously select and fire candidate rules until no more rules are applicable. If we used a `DefaultRulesEngine` instead, only the first run would have been executed and the temperature would have been kept at 29.
+As you can see, the `InferenceRulesEngine` will continuously select and fire candidate rules until no more rules are applicable. If we used a `DefaultRulesEngine` instead, only the first run would have been executed and the temperature would have remained at 29.
