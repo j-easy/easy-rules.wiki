@@ -1,11 +1,18 @@
-Easy Rules default engine applies rules according to their natural order (which is priority by default).
+Easy Rules provides two implementations of the `RulesEngine` interface out of the box:
+
+* `DefaultRulesEngine`: applies rules according to their natural order (which is priority by default).
+* `InferenceRulesEngine`: continuously applies rules on known facts until no more rules are applicable.
 
 ## Create a rules engine
 
-To create a rules engine, you can use the static method `RulesEngineBuilder.aNewEngineBuilder()`:
+To create a rules engine, you can use the constructor of each implementation:
 
 ```java
-RulesEngine rulesEngine = aNewEngineBuilder().build();
+RulesEngine rulesEngine = new DefaultRulesEngine();
+
+// or
+
+RulesEngine rulesEngine = new InferenceRulesEngine();
 ```
 
 You can then fire registered rules as follows:
