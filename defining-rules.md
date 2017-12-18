@@ -5,12 +5,13 @@ Most business rules can be represented by the following definition:
 * _Name_: a unique rule name within a rules namespace
 * _Description_: a brief description of the rule
 * _Priority_: rule priority regarding to other rules
+* _Facts_: A set of known facts at the time of firing rules
 * _Conditions_: set of conditions that should be satisfied given a set of facts in order to apply the rule
 * _Actions_: set of actions to perform when conditions are satisfied (and that may add/remove/modify facts)
 
 Easy Rules provides an abstraction for each of these key points to define business rules.
 
-The key API in Easy Rules is the `Rule` interface:
+A rule in Easy Rules is represented by the `Rule` interface:
 
 ```java
 public interface Rule {
@@ -33,35 +34,15 @@ public interface Rule {
 ```
 
 The `evaluate` method encapsulates conditions that must evaluate to _TRUE_ to trigger the rule.
-
 The `execute` method encapsulates actions that should be performed when rule's conditions are satisfied.
+Conditions and actions are represented by the `Condition` and `Action` interfaces.
 
-You can define rules in two ways:
+Rules can be defined in two different ways:
 
-* By implementing the `Rule` interface or extending the `BasicRule` class
-* Adding annotations on a POJO
+* Declaratively by adding annotations on a POJO
+* Programmatically through the `RuleBuilder` API
 
-## Defining rules by extending _BasicRule_
-
-Easy Rules provides a simple implementation of the `Rule` interface named `BasicRule`. This class implements most of methods defined in the `Rule` interface. You can extends this class and override `evaluate` and
-`execute` methods to provide your conditions and actions logic. Here is an example:
-
-```java
-public class MyRule extends BasicRule {
-
-    @Override
-    public boolean evaluate(Facts facts) {
-        //my rule conditions
-        return true;
-    }
-
-    @Override
-    public void execute(Facts facts) throws Exception {
-        //my rule actions
-    }
-
-}
-```
+Those are the most common ways to define rules, but you can also implement the `Rule` interface or extend the `BasicRule` class if you want.
 
 ## Defining rules using annotations
 
@@ -94,6 +75,23 @@ The `@Condition` annotation marks the method to execute to evaluate the rule con
 This method must be public, may have one or more parameters annotated with `@Fact` and return a boolean type. Only one method can be annotated with `@Condition` annotation.
 
 The `@Action` annotation marks methods to execute to perform rule actions. Rules can have multiple actions. Actions can be executed in a specified order using the <em>order</em> attribute. By default, the order of an action is 0.
+
+## Defining rules using the `RuleBuilder` API
+
+The `RuleBuilder` allows you to define rules with a fluent API:
+
+```java
+Rule rule = new RuleBuilder()
+                .name("myRule")
+                .description("myRuleDescription")
+                .priority(3)
+                .when(condition)
+                .then(action1)
+                .then(action2)
+                .build();
+```
+
+In this example, `condition` in an instance of `Condition` and `action1` and `action2` are instances of `Action`.
 
 ## Composite rules
 
@@ -132,7 +130,9 @@ Each rule in Easy Rules has a priority. This represents the default order in whi
 
 * If your rule is a annotated POJO, you should annotate the method that provides priority with `@Priority` annotation. This method must be public, have no arguments and return an Integer type.
 
-## Using the Rules API
+* If you use the `RuleBuilder` to define your rule, you can specify the rule's priority using the `RuleBuilder#priority` method
+
+## The `Rules` API
 
 A set of rules in Easy Rules is represented by the `Rules` API. It can be used as follows:
 
@@ -143,3 +143,7 @@ rules.register(myRule2);
 ```
 
 `Rules` represents a namespace for registered rules. Hence, each registered rule must have a unique name within this namespace.
+
+## The `Facts` API
+
+Facts are represented by the `Facts` class which is a map of named objects.
