@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-Easy Rules is a single jar file with no dependencies. You have to add the jar **_easy-rules-core-3.1.0.jar_** to your application's classpath.
+To use Easy Rules, you have to add the jar **_easy-rules-core-3.1.0.jar_** to your application's classpath. Easy Rules has a single dependency: SLF4J. You can choose which SLF4J implementation you like and add it to the classpath as well.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -44,7 +44,7 @@ or download the jar directly from this [repository](https://oss.sonatype.org/con
 ## Quick start archetype
 
 The quick start archetype generates a skeleton project with the right dependency to Easy Rules. 
-In order to generate a quick start project, just run the following command:
+In order to generate a quick start project, run the following command:
 
 ```
 $>mvn archetype:generate \
