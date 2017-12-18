@@ -1,8 +1,9 @@
 ## 1. Why is Easy Rules called the "The stupid Java rules engine"?
 
 The goal behind Easy Rules is to provide a lightweight rules engine without features that 80% of application 
-do not need. The term "stupid" is actually the perfect term to describe how the engine works: It iterates
-over a set of ordered rules and execute them when their conditions are met. This what makes it easy to learn use and use following the KISS principle.
+do not need. The term "stupid" is actually the perfect term to describe how the default rules engine works: It iterates over a set of ordered rules and execute them when their conditions are met. This what makes it easy to learn use and use following the KISS principle.
+
+As of version 3.1, Easy Rules comes with a new inference rules engine. This engine is less stupid than the default one, it continuously applies rules given a set of facts until no more rules are applicable. You can find an example of how to use it in the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning).
 
 ## 2. I would like to return a value upon a rule execution, how to do that?
 
@@ -79,7 +80,7 @@ Yes. Easy Rules has been made Android compatible since version 1.3
 
 Sure. Easy Rules is very lightweight and can be used both in a standalone application or embedded in an application server, a servlet container or a dependency injection container.
 
-You can find an example of how to use Easy Rules in a web application [here](https://github.com/j-easy/easy-rules/wiki/web-app)
+You can find an example of how to use Easy Rules in a web application [here](https://github.com/j-easy/easy-rules/wiki/web-app).
 
 ## 6. How to deal with thread safety?
 
