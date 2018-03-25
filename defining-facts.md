@@ -1,4 +1,4 @@
-The `Facts` API is an abstraction of the set of facts on which rules should be checked. Internally, `Facts` holds a `HashMap<String, Object>`, this means that:
+The `Facts` API is an abstraction of the set of facts on which rules should be checked. Internally, a `Facts` instance holds a `HashMap<String, Object>`, this means that:
 
 * Facts are named and should have a unique name but not `null`
 * Any Java object can act as a fact
