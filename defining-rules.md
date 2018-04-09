@@ -49,7 +49,7 @@ Those are the most common ways to define rules, but you can also implement the `
 Easy Rules provides the `@Rule` annotation that can turn a POJO into a rule. Here is an example:
 
 ```java
-@Rule(name = "my rule", description = "my rule description")
+@Rule(name = "my rule", description = "my rule description", priority = 1)
 public class MyRule {
 
     @Condition
@@ -99,22 +99,24 @@ Easy Rules allows you to create complex rules from primitive ones. A `CompositeR
 
 This is typically an implementation of the <a href="http://en.wikipedia.org/wiki/Composite_pattern" target="_blank">composite design pattern</a>.
 
-A composite rule is triggered if **_all_** conditions of its composing rules are satisfied.
-When a composite rule is applied, actions of **_all_** composing rules are performed in the **natural order** of
-rules which is rules priorities by default.
+A composite rule is an abstract concept since composing rules can be triggered in different ways. As of version 3.2, Easy Rules comes with 3 implementations of composite rules:
 
-To create a composite rule from two primitive rules, you can use the following snippet:
+* `UnitRuleGroup`: A unit rule group is a composite rule that acts as a unit: Either all rules are applied or nothing is applied.
+* `ActivationRuleGroup`: An activation rule group is a composite rule that fires the first applicable rule and ignores other rules in the group (XOR logic). Rules are first sorted by their natural order (priority by default) within the group.
+* `ConditionalRuleGroup`: A conditional rule group is a composite rule where the rule with the highest priority acts as a condition: if the rule with the highest priority evaluates to true, then the rest of the rules are fired.
+
+Composite rules can be created from primitive rules and registered as regular rules:
 
 ```java
 //Create a composite rule from two primitive rules
-CompositeRule myCompositeRule =
-    new CompositeRule("myCompositeRule", "a composite rule");
-myCompositeRule.addRule(myRule1);
-myCompositeRule.addRule(myRule2);
+UnitRuleGroup myUnitRuleGroup =
+    new UnitRuleGroup("myUnitRuleGroup", "a composite rule");
+myUnitRuleGroup.addRule(myRule1);
+myUnitRuleGroup.addRule(myRule2);
 
 //Register the composite rule as a regular rule
 Rules rules = new Rules();
-rules.register(myCompositeRule);
+rules.register(myUnitRuleGroup);
 
 RulesEngine rulesEngine = new DefaultRulesEngine();
 rulesEngine.fire(rules, someFacts);
@@ -128,7 +130,7 @@ Each rule in Easy Rules has a priority. This represents the default order in whi
 
 * If you decided to extend the `BasicRule` class, you can specify rule priority at construction time or by overriding the `getPriority()` method
 
-* If your rule is a annotated POJO, you should annotate the method that provides priority with `@Priority` annotation. This method must be public, have no arguments and return an Integer type.
+* If your rule is a annotated POJO, you can provide the priority through the `priority` attribute of the `@Rule` annotation. Since this attribute is static, you can override it with a method annotated with `@Priority` annotation. This method must be public, have no arguments and return an `Integer` type.
 
 * If you use the `RuleBuilder` to define your rule, you can specify the rule's priority using the `RuleBuilder#priority` method
 
