@@ -110,7 +110,7 @@ Composite rules can be created from primitive rules and registered as regular ru
 ```java
 //Create a composite rule from two primitive rules
 UnitRuleGroup myUnitRuleGroup =
-    new UnitRuleGroup("myUnitRuleGroup", "a composite rule");
+    new UnitRuleGroup("myUnitRuleGroup", "unit of myRule1 and myRule2");
 myUnitRuleGroup.addRule(myRule1);
 myUnitRuleGroup.addRule(myRule2);
 
