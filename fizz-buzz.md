@@ -71,7 +71,7 @@ public class BuzzRule {
 
 
 ```java
-public class FizzBuzzRule extends CompositeRule {
+public class FizzBuzzRule extends UnitRuleGroup {
 
     public FizzBuzzRule(Object... rules) {
         for (Object rule : rules) {
@@ -114,7 +114,7 @@ public class NonFizzBuzzRule {
 Here are some explanations of these rules:
 
 * `FizzRule` and `BuzzRule` are straightforward, they check if the input is fizz or buzz and print the result
-* `FizzBuzzRule` is composite rule. We will create it with two composing rules: `FizzRule` and `BuzzRule`
+* `FizzBuzzRule` is composite rule. We will create it with two composing rules: `FizzRule` and `BuzzRule`. The choice of the base class as `UnitRuleGroup` is important: Either both rules are satisfied and applied or nothing is applied. 
 * `NonFizzBuzzRule` is for numbers that are not fizz nor buzz.
 
 Note that we've set priorities so that rules are fired in the same order as the example from **Java Examples in a Nutshell**.
