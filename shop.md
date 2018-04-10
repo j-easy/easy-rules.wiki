@@ -44,7 +44,7 @@ actions:
 This `alcohol-rule.yml` file defines all information needed to create the second rule. We can now use the `MVELRuleFactory` to create a `MVELRule` from this file:
 
 ```java
-Rule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
+Rule alcoholRule = MVELRuleFactory.createRuleFrom(new FileReader("alcohol-rule.yml"));
 ```
 
 As for rule 1, this rule operates on a person instance and prints the denial message for children.
@@ -67,7 +67,7 @@ public class Launcher {
                 .priority(1)
                 .when("person.age > 18")
                 .then("person.setAdult(true);");
-        Rule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
+        Rule alcoholRule = MVELRuleFactory.createRuleFrom(new FileReader("alcohol-rule.yml"));
 
         // create a rule set
         Rules rules = new Rules();
