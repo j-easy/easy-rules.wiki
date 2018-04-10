@@ -29,7 +29,7 @@ actions:
 ```
 
 ```java
-MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new File("alcohol-rule.yml"));
+MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new FileReader("alcohol-rule.yml"));
 ```
 
 You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
