@@ -32,8 +32,6 @@ actions:
 MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new FileReader("alcohol-rule.yml"));
 ```
 
-You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
-
 You can also create multiple rules at the same time from a single file. For instance, here is a `rules.yml` file:
 
 ```yaml
@@ -58,3 +56,5 @@ To load these rules into a `Rules` object, you can use the following snippet:
 ```java
 Rules rules = MVELRuleFactory.createRulesFrom(new FileReader("rules.yml"));
 ```
+
+You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
