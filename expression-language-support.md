@@ -33,3 +33,28 @@ MVELRule alcoholRule = MVELRuleFactory.createRuleFrom(new FileReader("alcohol-ru
 ```
 
 You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
+
+You can also create multiple rules at the same time from a single file. For instance, here is a `rules.yml` file:
+
+```yaml
+---
+name: adult rule
+description: when age is greater then 18, then mark as adult
+priority: 1
+condition: "person.age > 18"
+actions:
+  - "person.setAdult(true);"
+---
+name: weather rule
+description: when it rains, then take an umbrella
+priority: 2
+condition: "rain == true"
+actions:
+  - "System.out.println(\"It rains, take an umbrella!\");"
+```
+
+To load these rules into a `Rules` object, you can use the following snippet:
+
+```java
+Rules rules = MVELRuleFactory.createRulesFrom(new FileReader("rules.yml"));
+```
