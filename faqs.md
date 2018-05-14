@@ -12,7 +12,7 @@ But you can always make your rule return a result after execution. Here is an ex
 
 ```java
 @Rule(name = "my rule")
-public static class MyRule<T> {
+public class MyRule<T> {
 
     private boolean executed;
 
