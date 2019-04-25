@@ -17,7 +17,7 @@ Rule ageRule = new MVELRule()
 
 ## Create rules from a rule descriptor
 
-You can also define a rule in a descriptor file and use the `MVELRuleFactory`/`SpELRuleFactory` to create a rule from the descriptor. Here is an example `alcohol-rule.yml`:
+You can also define a rule in a descriptor file and use the `MVELRuleFactory`/`SpELRuleFactory` to create a rule from the descriptor. Here is an example of a rule defined in YAML format in `alcohol-rule.yml`:
 
 ```yaml
 name: "alcohol rule"
@@ -60,3 +60,25 @@ Rules rules = ruleFactory.createRules(new FileReader("rules.yml"));
 ```
 
 You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
+
+As of version 3.3, Easy Rules provides support to load rules from a JSON descriptor. You can use the `JsonRuleDefinitionReader` with the `MVELRuleFactory` as follows:
+
+```java
+MVELRuleFactory ruleFactory = new MVELRuleFactory(new YamlRuleDefinitionReader());
+```
+
+Please note that rules descriptors should be defined as an array of JSON object (each object defines a rule) even if a single rule is defined. Here is the previous `alcohol-rule` expressed in JSON:
+
+```json
+[
+  {
+    "name": "alcohol rule",
+    "description": "children are not allowed to buy alcohol",
+    "priority": 2,
+    "condition": "person.isAdult() == false",
+    "actions": [
+      "System.out.println(\"Shop: Sorry, you are not allowed to buy alcohol\");"
+    ]
+  }
+]
+```
