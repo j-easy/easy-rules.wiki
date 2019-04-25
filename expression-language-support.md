@@ -1,6 +1,6 @@
 Easy Rules provides support for defining rules with [MVEL](https://www.github.com/mvel/mvel) and [SpEL](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#expressions).
 
-MVEL and SpEL support are provided through the `easy-rules-mvel` and `easy-rules-spel` modules respectively. These modules provide APIs to define conditions, actions and rules.
+MVEL and SpEL support is provided through the `easy-rules-mvel` and `easy-rules-spel` modules respectively. These modules provide APIs to define conditions, actions and rules.
 
 ## Define rules in a programmatic way
 
