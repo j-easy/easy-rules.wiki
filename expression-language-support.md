@@ -64,7 +64,7 @@ You can find a complete example of how to use Easy Rules with MVEL in the [shop 
 As of version 3.3, Easy Rules provides support to load rules from a JSON descriptor. You can use the `JsonRuleDefinitionReader` with the `MVELRuleFactory` as follows:
 
 ```java
-MVELRuleFactory ruleFactory = new MVELRuleFactory(new YamlRuleDefinitionReader());
+MVELRuleFactory ruleFactory = new MVELRuleFactory(new JsonRuleDefinitionReader());
 ```
 
 Please note that rules descriptors should be defined as an array of JSON object (each object defines a rule) even if a single rule is defined. Here is the previous `alcohol-rule` expressed in JSON:
