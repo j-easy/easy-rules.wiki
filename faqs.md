@@ -85,6 +85,12 @@ You can find an example of how to use Easy Rules in a web application [here](htt
 
 Starting from v3, rules in Easy Rules are stateless, so they are thread safe. The rules engine is also thread safe and can be shared between threads. However, a `Facts` object is **not** thread safe, each thread should have its own set of data to work on.
 
-## 7. I have another question, how do I do?
+## 7. Why there is no `else` support in Easy Rules?
+
+Easy Rules was designed as an implementation of a [production system](https://en.wikipedia.org/wiki/Production_system_(computer_science)) (and inspired by [this article](https://martinfowler.com/bliki/RulesEngine.html)). In these systems, there is no `else` statement. The whole point is to be able to design the logic as a number of conditions/actions and let the engine decide which rule to apply given the set of facts. Rules are not meant to replace just any if/then/else logic, it's a different kind of thinking. 
+
+However, production systems have always been able to cover any complex if/then/else (nested) statements by using multiple `productions`. This is no different in Easy Rules where this is possible to implement using two (or more) rules: one for the condition and another one for the negation of the condition.
+
+## 8. I have another question, what should I do?
 
 Feel free to ask your question in the [Gitter](https://gitter.im/j-easy/easy-rules) channel of the project.
