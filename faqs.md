@@ -91,6 +91,11 @@ Easy Rules was designed as an implementation of a [production system](https://en
 
 However, production systems have always been able to cover any complex if/then/else (nested) statements by using multiple `productions`. This is no different in Easy Rules where this is possible to implement using two (or more) rules: one for the condition and another one for the negation of the condition.
 
+Here are some resources on that topic:
+- _"Productions consist of two parts: a sensory precondition (or "IF" statement) and an action (or "THEN")"_ [ [source](https://en.wikipedia.org/wiki/Production_system_%28computer_science%29) ]
+- _"These types of rules are used to represent behaviors of the type IF condition THEN action."_ [ [source](https://en.wikipedia.org/wiki/Business_rules_engine) ]
+- _"Organize logic through a set of production rules, each having a condition and an action."_ [ [source](http://martinfowler.com/dslCatalog/productionRule.html) ]
+
 ## 8. I have another question, what should I do?
 
 Feel free to ask your question in the [Gitter](https://gitter.im/j-easy/easy-rules) channel of the project.
