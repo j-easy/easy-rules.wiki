@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-To use Easy Rules, you have to add the jar **_easy-rules-core-3.3.0.jar_** to your application's classpath. Easy Rules has a single dependency: SLF4J. You can choose which SLF4J implementation you like and add it to the classpath as well.
+To use Easy Rules, you have to add the jar **_easy-rules-core-3.4.0.jar_** to your application's classpath. Easy Rules has a single dependency: SLF4J. You can choose which SLF4J implementation you like and add it to the classpath as well.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -24,13 +24,13 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-rules-core</artifactId>
-    <version>3.3.0</version>
+    <version>3.4.0</version>
 </dependency>
 ```
 
 ## Use a snapshot version
 
-The current development version is `3.4.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
+The current development version is `4.0.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repository>
