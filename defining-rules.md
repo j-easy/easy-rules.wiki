@@ -97,7 +97,7 @@ In this example, `condition` in an instance of `Condition` and `action1` and `ac
 
 Easy Rules allows you to create complex rules from primitive ones. A `CompositeRule` is composed of a set of rules. This is typically an implementation of the <a href="http://en.wikipedia.org/wiki/Composite_pattern" target="_blank">composite design pattern</a>.
 
-A composite rule is an abstract concept since composing rules can be triggered in different ways. As of version 3.2, Easy Rules comes with 3 implementations of composite rules that can be found in the `easy-rules-support` module:
+A composite rule is an abstract concept since composing rules can be triggered in different ways. As of version 3.2, Easy Rules comes with 3 implementations of `CompositeRule` that can be found in the `easy-rules-support` module:
 
 * `UnitRuleGroup`: A unit rule group is a composite rule that acts as a unit: Either all rules are applied or nothing is applied.
 * `ActivationRuleGroup`: An activation rule group is a composite rule that fires the first applicable rule and ignores other rules in the group (XOR logic). Rules are first sorted by their natural order (priority by default) within the group.
