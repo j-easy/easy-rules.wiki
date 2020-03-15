@@ -39,7 +39,7 @@ The current development version is `4.0.0-SNAPSHOT`. To use this snapshot versio
 </repository>
 ```
 
-or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/3.4.0-SNAPSHOT/).
+or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/4.0.0-SNAPSHOT/).
 
 ## Quick start archetype
 
