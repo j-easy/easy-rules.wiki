@@ -50,7 +50,7 @@ In order to generate a quick start project, run the following command:
 $>mvn archetype:generate \
     -DarchetypeGroupId=org.jeasy \
     -DarchetypeArtifactId=easy-rules-archetype \
-    -DarchetypeVersion=3.3.0
+    -DarchetypeVersion=3.4.0
 ```
 
 You will be asked for your project's groupId, artifactId, version and base package. Once finished, you will get a fully functional sample application that you can run with the following command:
