@@ -1,6 +1,6 @@
 # About this wiki
 
-Welcome to easy rules wiki! This wiki contains documentation for version 3.x.
+Welcome to easy rules wiki! This wiki contains documentation for version 4.x.
 
 # What is Easy Rules
 
