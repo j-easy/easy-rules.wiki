@@ -1,4 +1,4 @@
-As of version 3.1, Easy Rules provides two implementations of the `RulesEngine` interface:
+Easy Rules provides two implementations of the `RulesEngine` interface:
 
 * `DefaultRulesEngine`: applies rules according to their natural order (which is priority by default).
 * `InferenceRulesEngine`: continuously applies rules on known facts until no more rules are applicable.
