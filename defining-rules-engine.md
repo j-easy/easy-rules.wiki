@@ -64,7 +64,7 @@ Easy Rules engine can be configured with the following parameters:
 
 * The `skipOnFirstAppliedRule` parameter tells the engine to skip next rules when a rule is applied.
 * The `skipOnFirstFailedRule` parameter tells the engine to skip next rules when a rule fails.
-* The `skipOnFirstNonTriggeredRule` parameter tells the engine to skip next rules a rule is not triggered.
+* The `skipOnFirstNonTriggeredRule` parameter tells the engine to skip next rules when a rule is not triggered.
 * The `rulePriorityThreshold` parameter tells the engine to skip next rules if priority exceeds the defined threshold.
 
 You can specify these parameters using the `RulesEngineParameters` API:
