@@ -4,7 +4,7 @@ MVEL and SpEL support is provided through the `easy-rules-mvel` and `easy-rules-
 
 ## EL provider considerations
 
-EL providers have some differences in behaviour. For instance, when a fact is missing in a condition, MVEL throws an exception while SpEL silently ignores that and returns `false`. Therefore, you should be aware of these differences before choosing which module to use with Easy Rules. Easy Rules does **not** (and should **not**) take into account these differences. As far as the rules engine is concerned, it should try evaluate a condition expecting it to return `true` or `false`. For any runtime exception (missing fact, typo in the expression, etc), if one EL provider returns false while another throws an exception, Easy Rules will act accordingly.
+EL providers have some differences in behaviour. For instance, when a fact is missing in a condition, MVEL throws an exception while SpEL silently ignores that and returns `false`. Therefore, you should be aware of these differences before choosing which module to use with Easy Rules. Easy Rules does **not** (and should **not**) take into account these differences. As far as the rules engine is concerned, it should try evaluate a condition expecting it to return `true` or `false`. For any runtime exception (missing fact, typo in the expression, etc), if one EL provider returns false while another throws an exception, Easy Rules will act accordingly (More details in the [Error handling in rule definitions](https://github.com/j-easy/easy-rules/wiki/expression-language-support#error-handling-in-rule-definitions) section).
 
 ## Define rules in a programmatic way
 
