@@ -111,7 +111,7 @@ $ git clone https://github.com/j-easy/easy-rules.git
 $ cd easy-rules
 $ mvn install
 $ cd easy-rules-tutorials
-$ mvn tomcat7:run
+$ mvn jetty:run
 ```
 
 The web application should be up and running waiting for requests on `http://localhost:8080/index`.
