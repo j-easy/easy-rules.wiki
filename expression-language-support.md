@@ -38,7 +38,7 @@ You can also create multiple rules at the same time from a single file. For inst
 ```yaml
 ---
 name: adult rule
-description: when age is greater then 18, then mark as adult
+description: when age is greater than 18, then mark as adult
 priority: 1
 condition: "person.age > 18"
 actions:
@@ -61,13 +61,13 @@ Rules rules = ruleFactory.createRules(new FileReader("rules.yml"));
 
 You can find a complete example of how to use Easy Rules with MVEL in the [shop tutorial](https://github.com/j-easy/easy-rules/wiki/shop).
 
-As of version 3.3, Easy Rules provides support to load rules from a JSON descriptor. You can use the `JsonRuleDefinitionReader` with the `MVELRuleFactory` as follows:
+Easy Rules provides support to load rules from a JSON descriptor as well. You can use the `JsonRuleDefinitionReader` with the `MVELRuleFactory` as follows:
 
 ```java
 MVELRuleFactory ruleFactory = new MVELRuleFactory(new JsonRuleDefinitionReader());
 ```
 
-Please note that rules descriptors should be defined as an array of JSON object (each object defines a rule) even if a single rule is defined. Here is the previous `alcohol-rule` expressed in JSON:
+Please note that rules descriptors should be defined as an array of JSON object (each object defines a rule) **even if a single rule is defined**. Here is the previous `alcohol-rule` expressed in JSON:
 
 ```json
 [
