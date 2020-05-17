@@ -70,4 +70,4 @@ rulesEngine.registerRuleListener(myRuleListener);
 
 You can register as many listeners as you want, they will be executed in their registration order.
 
-**Heads up:** When a composite rule is used, the listener is invoked around the composite rule and not around its composing rules. This is inherent to composite design pattern according to which composite rules are implemented. The rules engine works against the `Rule` interface and sees a composite rule as a regular rule, hence the listener is invoked around the composite rule and not its composing rules.
+**Heads up:** When a composite rule is used, the listener is invoked around the composite rule and not around its composing rules. This is inherent to the [composite design pattern](https://github.com/j-easy/easy-rules/wiki/defining-rules#composite-rules) according to which composite rules are implemented. The rules engine works against the `Rule` interface and sees a composite rule as a regular rule, hence the listener is invoked around the composite rule and not its composing rules.
