@@ -3,11 +3,11 @@
 The goal behind Easy Rules is to provide a lightweight rules engine without features that 80% of application 
 do not need. The term "stupid" is actually the perfect term to describe how the default rules engine works: It iterates over a set of ordered rules and execute them when their conditions are met. This what makes it easy to learn use and use following the KISS principle.
 
-As of version 3.1, Easy Rules comes with a new inference rules engine. This engine is less stupid than the default one, it continuously applies rules given a set of facts until no more rules are applicable. You can find an example of how to use it in the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning).
+Easy Rules also provides an inference rules engine. This engine is less stupid than the default one: Given a set of facts, it continuously selects and applies rules until no more rules are applicable. You can find an example of how to use it in the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning).
 
 ## 2. I would like to return a value upon a rule execution, how to do that?
 
-By design, rules do not return values. A rule's action is not a function (that returns a value), it should be considered as an action that **has side effect**, for example, adding a new fact to the set of known facts. This new fact might drive the execution flow of subsequent rules. This is how production systems are designed to work and Easy Rules is no different. Here is an example of a rule that adds the result of its action to the set of known facts:
+By design, rules do not return values. A rule's action is not a function (that returns a value), it should be considered as an action that **has side effect**, for example, adding a new fact to the set of known facts. This new fact might drive the execution flow of subsequent rules. This is how [production systems](https://en.wikipedia.org/wiki/Production_system_(computer_science)) are designed to work and Easy Rules is no different. Here is an example of a rule that adds the result of its action to the set of known facts:
 
 ```java
 @Rule(name = "my rule")
@@ -89,7 +89,7 @@ Starting from v3, rules in Easy Rules are stateless, so they are thread safe. Th
 
 Easy Rules was designed as an implementation of a [production system](https://en.wikipedia.org/wiki/Production_system_(computer_science)) (and inspired by [this article](https://martinfowler.com/bliki/RulesEngine.html)). In these systems, there is no `else` statement. The whole point is to be able to design the logic as a number of conditions/actions and let the engine decide which rule to apply given the set of facts. Rules are not meant to replace just any if/then/else logic, it's a different kind of thinking. 
 
-However, production systems have always been able to cover any complex if/then/else (nested) statements by using multiple `productions`. This is no different in Easy Rules where this is possible to implement using two (or more) rules: one for the condition and another one for the negation of the condition.
+However, production systems have always been able to cover any complex if/then/else (nested) statements by using multiple `productions`. This is no different in Easy Rules where it is possible to implement an `if/then/else` logic using two rules: one for the condition and another one for the negation of the condition.
 
 Here are some resources on that topic:
 - _"Productions consist of two parts: a sensory precondition (or "IF" statement) and an action (or "THEN")"_ [ [source](https://en.wikipedia.org/wiki/Production_system_%28computer_science%29) ]
@@ -98,4 +98,4 @@ Here are some resources on that topic:
 
 ## 8. I have another question, what should I do?
 
-Feel free to ask your question in the [Gitter](https://gitter.im/j-easy/easy-rules) channel of the project.
+For any further question, you can use [StackOverflow](https://stackoverflow.com/questions/tagged/easy-rules) or [Gitter](https://gitter.im/j-easy/easy-rules).
