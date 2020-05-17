@@ -1,6 +1,6 @@
 ## Prerequisite
 
-Easy Rules is a Java library. It requires a Java 1.7+ runtime.
+Easy Rules is a Java library. It requires a Java 8+ runtime.
 
 ## Building from source
 
@@ -16,7 +16,7 @@ $ mvn install
 
 ## Use with maven
 
-To use Easy Rules, you have to add the jar **_easy-rules-core-3.4.0.jar_** to your application's classpath. Easy Rules has a single dependency: SLF4J. You can choose which SLF4J implementation you like and add it to the classpath as well.
+To use Easy Rules, you have to add the jar **_easy-rules-core-4.0.0.jar_** to your application's classpath. Easy Rules has a single dependency: SLF4J. You can choose which SLF4J implementation you like and add it to the classpath as well.
 
 If you use maven, add the following dependency to your **_pom.xml_** :
 
@@ -24,13 +24,13 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 <dependency>
     <groupId>org.jeasy</groupId>
     <artifactId>easy-rules-core</artifactId>
-    <version>3.4.0</version>
+    <version>4.0.0</version>
 </dependency>
 ```
 
 ## Use a snapshot version
 
-The current development version is `4.0.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
+The current development version is `4.0.1-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repository>
@@ -39,7 +39,7 @@ The current development version is `4.0.0-SNAPSHOT`. To use this snapshot versio
 </repository>
 ```
 
-or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/4.0.0-SNAPSHOT/).
+or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/4.0.1-SNAPSHOT/).
 
 ## Quick start archetype
 
@@ -50,7 +50,7 @@ In order to generate a quick start project, run the following command:
 $>mvn archetype:generate \
     -DarchetypeGroupId=org.jeasy \
     -DarchetypeArtifactId=easy-rules-archetype \
-    -DarchetypeVersion=3.4.0
+    -DarchetypeVersion=4.0.0
 ```
 
 You will be asked for your project's groupId, artifactId, version and base package. Once finished, you will get a fully functional sample application that you can run with the following command:
