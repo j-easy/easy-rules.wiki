@@ -1,10 +1,14 @@
 Easy Rules provides support for defining rules with [MVEL](https://www.github.com/mvel/mvel) and [SpEL](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#expressions).
 
-MVEL and SpEL support is provided through the `easy-rules-mvel` and `easy-rules-spel` modules respectively. These modules provide APIs to define conditions, actions and rules.
+MVEL and SpEL support is provided through the `easy-rules-mvel` and `easy-rules-spel` modules respectively. These modules provide APIs to define conditions, actions and rules. Please note that conditions and actions written in SpEL should use the `#{ ... }` template.
+
+## EL provider considerations
+
+EL providers have some differences in behaviour. For instance, when a fact is missing in a condition, MVEL throws an exception while SpEL silently ignores that and returns `false`. Therefore, you should be aware of these differences before choosing which module to use with Easy Rules. Easy Rules does **not** (and should **not**) take into account these differences. As far as the rules engine is concerned, it should try evaluate a condition expecting it to return `true` or `false`. For any runtime exception (missing fact, typo in the expression, etc), if one EL provider returns false while another throws an exception, Easy Rules will act accordingly.
 
 ## Define rules in a programmatic way
 
-Conditions, actions and rules are represented respectively by the `MVELCondition`/`SpELCondition`, `MVELAction`/`SpELAction` and `MVELRule`/`SpELRule` classes. The following is an example of rule definition using MVEL (similar API for SpEL as well):
+Conditions, actions and rules are represented respectively by the `MVELCondition`/`SpELCondition`, `MVELAction`/`SpELAction` and `MVELRule`/`SpELRule` classes. The following is an example of rule definition using MVEL:
 
 ```java
 Rule ageRule = new MVELRule()
@@ -82,3 +86,13 @@ Please note that rules descriptors should be defined as an array of JSON object 
   }
 ]
 ```
+
+## Error handling in rule definitions
+
+#### Engine behaviour regarding incorrect expressions in conditions
+
+For any runtime exception that may occur during condition evaluation (missing fact, typo in the expression, etc), the engine will log a warning and consider the condition as evaluated to false. It is possible to listen to evaluation errors using `RuleListener#onEvaluationError`.
+
+#### Engine behaviour regarding incorrect expressions in actions
+
+For any runtime exception that may occur while performing an action (missing fact, typo in the expression, etc), the action will not be performed and the engine will log an error. It is possible to listen to action performing exceptions using `RuleListener#onFailure`. When a rule fails, the engine will move to the next rule unless the `skipOnFirstFailedRule` parameter is set.
