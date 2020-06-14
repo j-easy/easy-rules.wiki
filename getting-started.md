@@ -30,7 +30,7 @@ If you use maven, add the following dependency to your **_pom.xml_** :
 
 ## Use a snapshot version
 
-The current development version is `4.0.1-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
+The current development version is `4.1.0-SNAPSHOT`. To use this snapshot version, you need to decalre sonatype's snapshot repository in your `pom.xml`:
 
 ```xml
 <repository>
@@ -39,7 +39,7 @@ The current development version is `4.0.1-SNAPSHOT`. To use this snapshot versio
 </repository>
 ```
 
-or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/4.0.1-SNAPSHOT/).
+or download the jar directly from this [repository](https://oss.sonatype.org/content/repositories/snapshots/org/jeasy/easy-rules-core/4.1.0-SNAPSHOT/).
 
 ## Quick start archetype
 
