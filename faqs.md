@@ -7,7 +7,7 @@ Easy Rules also provides an inference rules engine. This engine is less stupid t
 
 ## 2. I would like to return a value upon a rule execution, how to do that?
 
-By design, rules do not return values. A rule's action is not a function (that returns a value), it should be considered as an action that **has side effect**, for example, adding a new fact to the set of known facts. This new fact might drive the execution flow of subsequent rules. This is how [production systems](https://en.wikipedia.org/wiki/Production_system_(computer_science)) are designed to work and Easy Rules is no different. Here is an example of a rule that adds the result of its action to the set of known facts:
+By design, rules do not return values. A rule's action is not a function (that returns a value), it should be considered as an action that **has a side effect**, for example, adding a new fact to the set of known facts. This new fact might drive the execution flow of subsequent rules. This is how [production systems](https://en.wikipedia.org/wiki/Production_system_(computer_science)) are designed to work and Easy Rules is no different. Here is an example of a rule that adds the result of its action to the set of known facts:
 
 ```java
 @Rule(name = "my rule")
