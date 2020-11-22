@@ -14,7 +14,7 @@ Easy Rules provides an abstraction for each of these key points to define busine
 A rule in Easy Rules is represented by the `Rule` interface:
 
 ```java
-public interface Rule {
+public interface Rule extends Comparable<Rule> {
 
     /**
     * This method encapsulates the rule's conditions.
