@@ -37,6 +37,8 @@ The `evaluate` method encapsulates conditions that must evaluate to _TRUE_ to tr
 The `execute` method encapsulates actions that should be performed when rule's conditions are satisfied.
 Conditions and actions are represented by the `Condition` and `Action` interfaces.
 
+Note how `Rule` extends `Comparable`. This is because rules will be compared to each other when they are registered in a rules namespace. Please refer to the [Rules API](https://github.com/j-easy/easy-rules/wiki/defining-rules#the-rules-api) section for more details.
+
 Rules can be defined in two different ways:
 
 * Declaratively by adding annotations on a POJO
