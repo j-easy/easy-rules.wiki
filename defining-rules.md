@@ -145,3 +145,5 @@ rules.register(myRule2);
 ```
 
 `Rules` represents a namespace for registered rules. Hence, each registered rule must have a unique name within this namespace.
+
+**Heads up**: Rules will be compared to each other based on `Rule#compareTo()` method, so `Rule`'s implementations are expected to correctly implement `compareTo` to ensure unique rule names within a single namespace.
