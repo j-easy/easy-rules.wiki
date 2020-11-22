@@ -1,9 +1,19 @@
 ## 1. Why is Easy Rules called the "The stupid Java rules engine"?
 
-The goal behind Easy Rules is to provide a lightweight rules engine without features that 80% of application 
-do not need. The term "stupid" is actually the perfect term to describe how the default rules engine works: It iterates over a set of ordered rules and execute them when their conditions are met. This what makes it easy to learn use and use following the KISS principle.
+The goal of Easy Rules is to provide a lightweight rules engine without the features that the majority of applications 
+do not need. The term "stupid" is actually the perfect term to describe how the default rules engine works: It iterates over a set of ordered rules and execute them when their conditions are met. This what makes it easy to learn and use following the KISS principle.
 
-Easy Rules also provides an inference rules engine. This engine is less stupid than the default one: Given a set of facts, it continuously selects and applies rules until no more rules are applicable. You can find an example of how to use it in the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning).
+Easy Rules also provides an inference rules engine. This engine is less stupid than the default one: Given a set of facts, it continuously selects and applies rules until no more rules are applicable. In pseudo code, it does something like the following:
+
+```java
+Set<Rule> candidateRules;
+do {
+   candidateRules = selectCandidates(rules, facts);
+   file(candidateRules);
+} while (! candidateRules.isEmpty());
+```
+
+You can find an example of how to use it in the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning).
 
 ## 2. I would like to return a value upon a rule execution, how to do that?
 
