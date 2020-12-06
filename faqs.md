@@ -87,13 +87,15 @@ Yes. Easy Rules has been made Android compatible since version 1.3
 
 ## 5. Can I use Easy Rules in a web application?
 
-Sure. Easy Rules is very lightweight and can be used both in a standalone application or embedded in an application server, a servlet container or a dependency injection container.
+Yes. Easy Rules is very lightweight and can be used both in a standalone application or embedded in an application server, a servlet container or a dependency injection container.
 
 You can find an example of how to use Easy Rules in a web application [here](https://github.com/j-easy/easy-rules/wiki/web-app).
 
 ## 6. How to deal with thread safety?
 
 Starting from v3, rules in Easy Rules are stateless, so they are thread safe. The rules engine is also thread safe and can be shared between threads. However, a `Facts` object is **not** thread safe, each thread should have its own set of data to work on.
+
+❗ `CompositeRule` and its sub-classes are **not** thread-safe.
 
 ## 7. Why there is no `else` support in Easy Rules?
 
@@ -106,6 +108,104 @@ Here are some resources on that topic:
 - _"These types of rules are used to represent behaviors of the type IF condition THEN action."_ [ [source](https://en.wikipedia.org/wiki/Business_rules_engine) ]
 - _"Organize logic through a set of production rules, each having a condition and an action."_ [ [source](http://martinfowler.com/dslCatalog/productionRule.html) ]
 
-## 8. I have another question, what should I do?
+## 8. How to add/assign new facts in rules written in an expression language?
+
+This is not possible by design. Starting from v4, facts are null-safe (#294) and type-safe (#276), meaning every fact must be a non-null typed value. If you try to add/assign a new fact in an action defined in an EL, Easy Rules won't be able to dynamically determine the type of the fact to create at runtime. The reason for this design choice is to avoid the many type-safety issues that might arise if Easy Rules adds untyped facts at runtime. For more details about the matter, please refer to [issue #280](https://github.com/j-easy/easy-rules/issues/280#issuecomment-632925046).
+
+If you really want to add facts at runtime from EL expressions, you can add the map of facts as a fact and use it in conditions/actions:
+
+```java
+import org.jeasy.rules.api.Facts;
+import org.jeasy.rules.api.Rule;
+import org.jeasy.rules.api.RuleListener;
+import org.jeasy.rules.api.Rules;
+import org.jeasy.rules.core.DefaultRulesEngine;
+import org.jeasy.rules.mvel.MVELRule;
+
+public class Launcher {
+
+    public static void main(String[] args) {
+        Facts facts = new Facts();
+        Rules rules = new Rules();
+        MVELRule x = new MVELRule()
+                .when("true")
+                .then("facts.put(\"result\", \"foobar\");");
+        rules.register(x);
+
+        DefaultRulesEngine rulesEngine = new DefaultRulesEngine();
+        rulesEngine.registerRuleListener(new RuleListener() {
+            @Override
+            public void beforeExecute(Rule rule, Facts facts) {
+                facts.put("facts", facts);
+            }
+
+            @Override
+            public void onSuccess(Rule rule, Facts facts) {
+                facts.remove("facts");
+            }
+
+            @Override
+            public void onFailure(Rule rule, Facts facts, Exception exception) {
+                facts.remove("facts");
+            }
+        });
+        rulesEngine.fire(rules, facts);
+
+        System.out.println("facts = " + facts); // prints: facts = [Fact{name='result', value=foobar}]
+    }
+}
+```
+
+It is a good practice to define the facts that rules will operate on upfront. In this case, a holder class (ie a wrapper object) can be created to encapsulate facts and used in EL expressions:
+
+```java
+class Holder {
+   in x;
+   long y;
+   // other variables with correct types
+}
+
+Facts facts = new Facts();
+Holder holder = new Holder();
+// initialize holder if needed
+facts.put("h", holder); // Then use `h.` prefix in your EL expressions.
+```
+
+If you don't want to use a custom wrapper type, you can always use wrapper types from the `java.util.concurrent` package which provide methods to get/set/increment/decrement numeric values. Here is a quick example of the [air conditioning tutorial](https://github.com/j-easy/easy-rules/wiki/air-conditioning):
+
+```java
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.jeasy.rules.api.Facts;
+import org.jeasy.rules.api.Rule;
+import org.jeasy.rules.api.Rules;
+import org.jeasy.rules.api.RulesEngine;
+import org.jeasy.rules.core.InferenceRulesEngine;
+import org.jeasy.rules.mvel.MVELRule;
+
+public class Launcher {
+
+    public static void main(String[] args) {
+        // define facts
+        Facts facts = new Facts();
+        facts.put("temperature", new AtomicInteger(30));
+
+        // define rules
+        Rule airConditioningRule = new MVELRule()
+                .name("air conditioning rule")
+                .when("temperature.get() > 25")
+                .then("temperature.decrementAndGet()");
+        Rules rules = new Rules();
+        rules.register(airConditioningRule);
+
+        // fire rules on known facts
+        RulesEngine rulesEngine = new InferenceRulesEngine();
+        rulesEngine.fire(rules, facts);
+    }
+
+}
+```
+
+## 9. I have another question, what should I do?
 
 For any further question, you can open an issue on the [issue tracker](https://github.com/j-easy/easy-rules/issues).
