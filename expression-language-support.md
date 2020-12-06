@@ -1,6 +1,6 @@
-Easy Rules provides support for defining rules with [MVEL](https://www.github.com/mvel/mvel) and [SpEL](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#expressions).
+Easy Rules provides support for defining rules with [MVEL](https://www.github.com/mvel/mvel), [SpEL](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#expressions) and [JEXL](https://commons.apache.org/proper/commons-jexl/).
 
-MVEL and SpEL support is provided through the `easy-rules-mvel` and `easy-rules-spel` modules respectively. These modules provide APIs to define conditions, actions and rules. Please note that conditions and actions written in SpEL should use the `#{ ... }` template.
+The support for each expression language is provided through a dedicated module: `easy-rules-mvel`, `easy-rules-spel` and `easy-rules-jexl`. These modules provide APIs to define conditions, actions and rules. Please note that conditions and actions written in SpEL should use the `#{ ... }` template.
 
 ## EL provider considerations
 
@@ -8,7 +8,7 @@ EL providers have some differences in behaviour. For instance, when a fact is mi
 
 ## Define rules in a programmatic way
 
-Conditions, actions and rules are represented respectively by the `MVELCondition`/`SpELCondition`, `MVELAction`/`SpELAction` and `MVELRule`/`SpELRule` classes. The following is an example of rule definition using MVEL:
+Conditions, actions and rules are represented respectively by the `MVELCondition`/`SpELCondition`/`JexlCondition`, `MVELAction`/`SpELAction`/`JexlAction` and `MVELRule`/`SpELRule`/`JexlRule` classes. The following is an example of rule definition using MVEL:
 
 ```java
 Rule ageRule = new MVELRule()
@@ -21,7 +21,7 @@ Rule ageRule = new MVELRule()
 
 ## Create rules from a rule descriptor
 
-You can also define a rule in a descriptor file and use the `MVELRuleFactory`/`SpELRuleFactory` to create a rule from the descriptor. Here is an example of a rule defined in YAML format in `alcohol-rule.yml`:
+You can also define a rule in a descriptor file and use the `MVELRuleFactory`/`SpELRuleFactory`/`JexlRuleFactory` to create a rule from the descriptor. Here is an example of an MVEL rule defined in YAML format in `alcohol-rule.yml`:
 
 ```yaml
 name: "alcohol rule"
