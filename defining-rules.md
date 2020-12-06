@@ -124,6 +124,8 @@ rulesEngine.fire(rules, someFacts);
 
 **Heads up:** The rules engine works against the `Rule` interface and sees composite rules as regular rules. For this reason, the `RuleListener` is called around the composite rule and not around its composing rules. This is inherent to the composite design pattern.
 
+❗ Please note that `CompositeRule` and its sub-classes are **not** thread-safe.
+
 ## Rules priorities
 
 Each rule in Easy Rules has a priority. This represents the default order in which registered rules are fired.
