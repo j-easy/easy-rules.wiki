@@ -108,4 +108,4 @@ Here are some resources on that topic:
 
 ## 8. I have another question, what should I do?
 
-For any further question, you can use [StackOverflow](https://stackoverflow.com/questions/tagged/easy-rules) or [Gitter](https://gitter.im/j-easy/easy-rules).
+For any further question, you can open an issue on the [issue tracker](https://github.com/j-easy/easy-rules/issues).
